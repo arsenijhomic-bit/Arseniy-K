@@ -30,7 +30,7 @@ int main() {
 	for (int i = 0; i < n; i++){
 		std::cin >> rar[i];
 	}
-	print_array("массив не отсорт:", rar, n);
+	print_array("массив не отсорт:", rar, n);   
 	
     
 	// TODO вызвается void my_sort(int *arr, int size)
