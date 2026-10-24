@@ -1,4 +1,5 @@
-g++ main.cpp -o example
+mkdir -p build/
+g++ main.cpp -o build/example
 
 if [ $? -ne 0 ]; then
     echo "Build failed."
@@ -6,4 +7,4 @@ if [ $? -ne 0 ]; then
 fi 
 
 echo "Build successful"
-./example
+./build/example
