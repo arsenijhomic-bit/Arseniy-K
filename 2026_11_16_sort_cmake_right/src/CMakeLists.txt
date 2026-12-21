@@ -1,4 +1,8 @@
-# TODO
+set(SORT_LIB MySorting)
+add_library(${SORT_LIB} SHARED "")
 
-# Полезный ключик для тех, кто использует Visual Studio.
-set(CMAKE_SUPPRESS_REGENERATION true)
+add_subdirectory(sort)
+add_subdirectory(test)
+
+add_executable(sort_test main.cpp)
+target_link_libraries(sort_test PRIVATE ${SORT_LIB})
