@@ -1,21 +1,22 @@
-cmake_minimum_required(VERSION 3.16)
-project(MySorting)
+cmake_minimum_required(VERSION 3.20)
+project(sort_cmake LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
 
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
+set(CMAKE_SUPPRESS_REGENERATION true)
+
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 
-set(SORT_LIB_NAME "MySorting")
+if(APPLE)
+	set(CMAKE_BUILD_WITH_INSTALL_RPATH true)
+	set(CMAKE_INSTALL_RPATH "@loader_path")
+endif()
+
+set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+add_subdirectory(lib/googletest "${CMAKE_BINARY_DIR}/googletest")
+enable_testing()
 
 add_subdirectory(src)
-add_executable(sort_test test/main.cpp)
-target_include_directories(sort_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
-target_link_libraries(sort_test PRIVATE ${SORT_LIB_NAME})
-
-
-enable_testing()
-add_test(NAME sort_test COMMAND sort_test)
