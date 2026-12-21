@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.16)
+project(MySorting)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+
+set(SORT_LIB_NAME "MySorting")
+
+add_subdirectory(src)
+add_executable(sort_test test/main.cpp)
+target_include_directories(sort_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(sort_test PRIVATE ${SORT_LIB_NAME})
+
+
+enable_testing()
+add_test(NAME sort_test COMMAND sort_test)
